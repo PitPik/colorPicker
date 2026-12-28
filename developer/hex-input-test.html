@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>HEX input regression</title>
+<body>
+<script src="../colors.js"></script>
+<script src="../colorPicker.data.js"></script>
+<script src="../colorPicker.js"></script>
+<script>
+new ColorPicker();
+
+function checkInput(hex, expected) {
+	var field = document.querySelector('.HEX-disp');
+	field.focus();
+	window.getSelection().selectAllChildren(field);
+	for (var i = 0; i < hex.length; i++) {
+		field.dispatchEvent(new KeyboardEvent('keypress', {
+			bubbles: true, cancelable: true, keyCode: hex.charCodeAt(i)
+		}));
+	}
+	if (field.textContent !== (expected || hex.toUpperCase())) {
+		throw new Error(hex + ' became ' + field.textContent);
+	}
+}
+
+requestAnimationFrame(function() {
+	checkInput('0EEEEE');
+	checkInput('0000ff');
+	checkInput('EEEE00');
+	checkInput('0000ff7', '0000FF');
+	document.title = 'PASS';
+});
+</script>

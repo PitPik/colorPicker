@@ -720,11 +720,13 @@
 			}
 		}
 
-		if (isHex && value !== undefined) {
-			value = /^0+/.test(value) ? value : parseInt(''+value, 16) || 0;
+		if (isHex && typeof value === 'string' && value.length > 6) {
+			return;
 		}
+		// Check the numeric range in base 16 without losing leading zeros in the display.
+		var numericValue = isHex && typeof value === 'string' ? parseInt(value, 16) : +value;
 
-		if (value !== undefined && value !== '' && +value >= valueRange[0] && +value <= valueRange[1]) {
+		if (value !== undefined && value !== '' && numericValue >= valueRange[0] && numericValue <= valueRange[1]) {
 			if (isHex) {
 				value = value.toString(16).toUpperCase() || '0';
 			}
